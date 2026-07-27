@@ -3350,6 +3350,29 @@ body.print-result-page .report-card-summary-qr-code {
     print-color-adjust: exact;
   }
 
+  body.application-review-page::before,
+  body.application-preview-mode::before {
+    content: '';
+    display: block !important;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 60mm;
+    height: 60mm;
+    transform: translate(-50%, -50%);
+    background: url('/images/logo.jpg') center / contain no-repeat;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.application-review-page .application-review-sheet::before,
+  body.application-preview-mode .application-review-sheet::before {
+    display: none !important;
+  }
+
   .student-report-card::before,
   .print-ca-sheet::before,
   .password-print-page::before,
@@ -3359,8 +3382,7 @@ body.print-result-page .report-card-summary-qr-code {
   }
 
   .print-ca-sheet:not(:has(.student-report-card))::before,
-  .password-print-page::before,
-  .application-review-sheet::before {
+  .password-print-page::before {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -3418,6 +3440,13 @@ body.print-result-page .report-card-summary-qr-code {
     width: 100%;
     padding: 0.5in;
     box-sizing: border-box;
+    z-index: 1;
+  }
+
+  body.application-review-page,
+  body.application-preview-mode {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   body.application-review-page,
