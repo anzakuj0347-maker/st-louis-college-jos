@@ -59,13 +59,13 @@
       <% events.forEach(function(event) { %>
         <article class="event-card">
           <div class="event-date">
-            <span class="event-month"><%= event.eventDate.toLocaleString('en-US', { month: 'short' }) %></span>
-            <span class="event-day"><%= event.eventDate.getDate() %></span>
+            <span class="event-month"><%= formatSchoolEventMonth(event.eventDate) %></span>
+            <span class="event-day"><%= formatSchoolEventDay(event.eventDate) %></span>
           </div>
           <div class="event-body">
             <h3><%= event.title %></h3>
             <p><%= event.description %></p>
-            <span class="event-meta"><%= event.eventDate.toLocaleString('en-US', { hour: 'numeric', minute: '2-digit' }) %> · <%= event.location %></span>
+            <span class="event-meta"><%= formatSchoolEventTime(event.eventDate) %> · <%= event.location %></span>
           </div>
         </article>
       <% }); %>

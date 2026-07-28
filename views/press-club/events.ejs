@@ -68,7 +68,7 @@
               <tbody>
                 <% events.forEach(function(event) { %>
                   <tr>
-                    <td><%= event.eventDate.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) %></td>
+                    <td><%= formatSchoolDateTime(event.eventDate, { dateStyle: 'medium', timeStyle: 'short' }) %></td>
                     <td><%= event.title %></td>
                     <td><%= event.location || '—' %></td>
                     <td><%= event.featured ? 'Yes' : 'No' %></td>

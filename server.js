@@ -7,6 +7,13 @@ const connectDB = require('./config/db');
 const { getAppMongoUri, isHostedEnvironment } = require('./config/mongoUri');
 const navigation = require('./config/navigation');
 const site = require('./config/site');
+const {
+  toDateTimeLocalValue,
+  formatSchoolDateTime,
+  formatSchoolEventMonth,
+  formatSchoolEventDay,
+  formatSchoolEventTime
+} = require('./utils/dateHelpers');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -54,6 +61,11 @@ app.use((req, res, next) => {
   res.locals.schoolName = site.name;
   res.locals.schoolEmail = site.email;
   res.locals.schoolAddress = site.address;
+  res.locals.toDateTimeLocalValue = toDateTimeLocalValue;
+  res.locals.formatSchoolDateTime = formatSchoolDateTime;
+  res.locals.formatSchoolEventMonth = formatSchoolEventMonth;
+  res.locals.formatSchoolEventDay = formatSchoolEventDay;
+  res.locals.formatSchoolEventTime = formatSchoolEventTime;
   next();
 });
 
