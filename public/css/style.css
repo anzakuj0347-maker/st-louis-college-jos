@@ -4930,3 +4930,26 @@ body.admin-sidebar-open .admin-sidebar-backdrop {
     width: 100%;
   }
 }
+
+/* Student result print: stretch a short report card to the full A4 page instead of centring it. */
+@media print {
+  body.print-result-page .student-terminal-report--print .student-report-card {
+    min-height: calc(297mm - 8mm);
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-body,
+  body.print-result-page .student-terminal-report--print .report-card-main,
+  body.print-result-page .student-terminal-report--print .print-table-wrap {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-table {
+    flex: 1 1 auto;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-summary-panel {
+    flex: 1 1 auto;
+  }
+}
