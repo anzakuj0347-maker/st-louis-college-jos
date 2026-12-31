@@ -4931,8 +4931,14 @@ body.admin-sidebar-open .admin-sidebar-backdrop {
   }
 }
 
-/* Student result print: stretch a short report card to the full A4 page instead of centring it. */
+/* Student result print: stretch a short report card to the full A4 page instead of centring it.
+   The JS fit scale is measured with screen styles; print uses the smaller density fonts, so ignore it. */
 @media print {
+  body.print-result-page .print-result-fit {
+    transform: none !important;
+    margin-top: 0 !important;
+  }
+
   body.print-result-page .student-terminal-report--print .student-report-card {
     min-height: calc(297mm - 8mm);
   }
