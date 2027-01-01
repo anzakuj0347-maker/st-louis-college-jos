@@ -4931,8 +4931,9 @@ body.admin-sidebar-open .admin-sidebar-backdrop {
   }
 }
 
-/* Student result print: stretch a short report card to the full A4 page instead of centring it.
-   The JS fit scale is measured with screen styles; print uses the smaller density fonts, so ignore it. */
+/* Student result print: designed A4 report card.
+   Uniform row height for any subject count; the summary and signatures sit at the foot of the page.
+   The JS fit scale is measured with screen styles; print uses its own sizes, so ignore it. */
 @media print {
   body.print-result-page .print-result-fit {
     transform: none !important;
@@ -4940,22 +4941,292 @@ body.admin-sidebar-open .admin-sidebar-backdrop {
   }
 
   body.print-result-page .student-terminal-report--print .student-report-card {
+    --rc-blue: #003da5;
+    --rc-navy: #0b2a5b;
+    --rc-gold: #c9a227;
+    --rc-tint: #eef3fb;
+    --rc-line: #8a9bb8;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
     min-height: calc(297mm - 8mm);
+    padding: 4mm 4.5mm 3.5mm !important;
+    border: 1.6mm double var(--rc-blue) !important;
+    outline: 0.35mm solid var(--rc-gold);
+    outline-offset: -2.6mm;
+    border-radius: 0;
+    color: #1a1a1a;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
   }
 
-  body.print-result-page .student-terminal-report--print .report-card-body,
-  body.print-result-page .student-terminal-report--print .report-card-main,
-  body.print-result-page .student-terminal-report--print .print-table-wrap {
+  /* School header */
+  body.print-result-page .student-terminal-report--print .report-card-top {
+    gap: 5mm !important;
+    margin: 0 0 2.5mm !important;
+    padding: 0 0 2.5mm !important;
+    border-bottom: 0.6mm solid var(--rc-blue);
+    box-shadow: 0 0.9mm 0 -0.45mm var(--rc-gold);
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-logo {
+    width: 24mm !important;
+    height: 27mm !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-school {
+    flex: 0 1 auto;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-school-name {
+    font-size: 21pt !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.06em !important;
+    color: var(--rc-navy) !important;
+    font-weight: 800 !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-school-address,
+  body.print-result-page .student-terminal-report--print .report-card-school-email {
+    font-size: 10pt !important;
+    line-height: 1.3 !important;
+    margin-top: 0.8mm !important;
+    color: #333 !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-school-email {
+    color: var(--rc-blue) !important;
+    font-style: italic;
+  }
+
+  /* Title bar */
+  body.print-result-page .student-terminal-report--print .report-card-title-bar {
+    margin: 0 0 2.5mm !important;
+    padding: 1.6mm 3mm !important;
+    background: var(--rc-blue) !important;
+    border: 0 !important;
+    border-bottom: 0.7mm solid var(--rc-gold) !important;
+    color: #fff !important;
+    font-size: 11.5pt !important;
+    letter-spacing: 0.12em !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Student details */
+  body.print-result-page .student-terminal-report--print .report-card-student-row {
+    grid-template-columns: 1.6fr 1fr 1fr !important;
+    gap: 0 !important;
+    margin: 0 0 3mm !important;
+    border: 0.3mm solid var(--rc-line);
+    background: var(--rc-tint) !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-student-item {
     display: flex;
     flex-direction: column;
-    flex: 1 1 auto;
+    gap: 0.5mm;
+    padding: 1.6mm 3mm;
+    border-left: 0.9mm solid var(--rc-blue);
+    min-width: 0;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-student-item + .report-card-student-item {
+    border-left-color: var(--rc-gold);
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-student-label {
+    margin: 0 !important;
+    font-size: 7.5pt !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #555 !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-student-item strong {
+    font-size: 12pt !important;
+    line-height: 1.2;
+    color: var(--rc-navy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Result table: same row height whatever the number of subjects */
+  body.print-result-page .student-terminal-report--print .report-card-body {
+    flex: 0 0 auto !important;
+    margin-bottom: 3mm !important;
   }
 
   body.print-result-page .student-terminal-report--print .report-card-table {
-    flex: 1 1 auto;
+    border-collapse: collapse !important;
+    border: 0.4mm solid var(--rc-navy) !important;
+    font-size: 9pt !important;
   }
 
+  body.print-result-page .student-terminal-report--print .report-card-table th,
+  body.print-result-page .student-terminal-report--print .report-card-table td {
+    border: 0.25mm solid var(--rc-line) !important;
+    padding: 0 1.2mm !important;
+    line-height: 1.15 !important;
+    vertical-align: middle !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-table tbody td {
+    height: 5.9mm !important;
+    font-size: 9.5pt !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-col-subject {
+    width: 24% !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-table col.report-card-col-remark {
+    width: 13% !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-table col.report-card-col-sign {
+    width: 5% !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-table tbody tr:nth-child(even) td {
+    background: #f4f7fc !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-table td.report-card-subject {
+    font-weight: 600 !important;
+    color: var(--rc-navy);
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-table td.report-card-remark {
+    font-size: 8.5pt !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-table .report-card-term-head {
+    height: 6mm;
+    background: var(--rc-navy) !important;
+    color: #fff !important;
+    font-size: 9.5pt !important;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-table .report-card-table-head-sub th {
+    height: 9mm;
+    padding: 0.6mm 0.6mm !important;
+    background: #dfe8f7 !important;
+    color: var(--rc-navy) !important;
+    font-size: 8pt !important;
+    font-weight: 700 !important;
+    white-space: normal !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-table .report-card-max {
+    font-size: 7pt !important;
+    color: #555;
+  }
+
+  /* Reports with very many subjects still fit on one page */
+  body.print-result-page .student-terminal-report--print .student-report-card--crowded .report-card-table tbody td {
+    height: 4.7mm !important;
+    font-size: 8.5pt !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .student-report-card--packed .report-card-table tbody td {
+    height: 3.9mm !important;
+    font-size: 7.5pt !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .student-report-card--crowded .report-card-table td.report-card-remark {
+    font-size: 7.5pt !important;
+  }
+
+  /* Summary, principal's comment and signatures sit at the foot of the page */
   body.print-result-page .student-terminal-report--print .report-card-summary-panel {
-    flex: 1 1 auto;
+    flex: 0 0 auto !important;
+    margin: auto 0 0 !important;
+    padding: 2.2mm 3mm !important;
+    border: 0.3mm solid var(--rc-line) !important;
+    border-top: 0.9mm solid var(--rc-blue) !important;
+    background: var(--rc-tint) !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-summary-top {
+    min-height: 0 !important;
+    padding-right: 26mm !important;
+    margin-bottom: 1.8mm !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-summary-meta {
+    gap: 1.5mm 3mm !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-summary-title {
+    width: 100%;
+    font-size: 10.5pt !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--rc-navy);
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-summary-stat {
+    padding: 1mm 3mm !important;
+    border: 0.25mm solid var(--rc-line);
+    border-radius: 1mm;
+    background: #fff !important;
+    font-size: 10.5pt !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-summary-stat strong {
+    margin-left: 1.5mm;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-summary-label {
+    font-size: 8pt !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #555;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-summary-qr .print-result-qr-code,
+  body.print-result-page .student-terminal-report--print .report-card-summary-qr-code {
+    width: 23mm !important;
+    height: 23mm !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-principal-box {
+    padding: 0 26mm 0 0 !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-principal-title {
+    font-size: 10pt !important;
+    color: var(--rc-blue);
+    margin-bottom: 0.8mm !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-principal-text {
+    min-height: 9mm;
+    padding-bottom: 1mm;
+    border-bottom: 0.25mm dashed var(--rc-line);
+    font-size: 10.5pt !important;
+    font-style: italic;
+    line-height: 1.35 !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-footer {
+    gap: 18mm !important;
+    margin-top: 3mm !important;
+    padding: 0 6mm !important;
+    border-top: 0 !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-signature-line {
+    height: 11mm !important;
+    border-bottom: 0.35mm solid var(--rc-navy) !important;
+    margin-bottom: 1mm !important;
+  }
+
+  body.print-result-page .student-terminal-report--print .report-card-signature p {
+    font-size: 9.5pt !important;
+    font-weight: 600;
+    color: var(--rc-navy);
   }
 }

@@ -29,8 +29,16 @@
     card.classList.remove(
       'student-report-card--compact',
       'student-report-card--dense',
-      'student-report-card--extra-dense'
+      'student-report-card--extra-dense',
+      'student-report-card--crowded',
+      'student-report-card--packed'
     );
+
+    if (count >= 32) {
+      card.classList.add('student-report-card--packed');
+    } else if (count >= 25) {
+      card.classList.add('student-report-card--crowded');
+    }
 
     if (count >= 22) {
       card.classList.add('student-report-card--extra-dense');
